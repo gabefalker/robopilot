@@ -1,0 +1,10 @@
+{
+  "name": "robopilot",
+  "version": "0.1.0",
+  "private": true,
+  "type": "module",
+  "scripts": {
+    "dev": "node --use-system-ca server.js",
+    "start": "node --use-system-ca server.js"
+  }
+}

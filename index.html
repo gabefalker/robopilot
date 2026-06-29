@@ -1,0 +1,111 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>RoboPilot</title>
+    <link rel="stylesheet" href="/styles.css" />
+  </head>
+  <body>
+    <main class="app-shell">
+      <header class="topbar">
+          <div class="brand-lockup">
+            <div class="brand-mark" aria-hidden="true">RP</div>
+            <div>
+              <h1>RoboPilot</h1>
+            <p>Gemma 4 31B on Cerebras robot planner</p>
+            </div>
+          </div>
+          <div class="status-strip" aria-live="polite">
+            <span id="safety-status" class="status-pill">SAFE Awaiting plan</span>
+          <span id="provider-status" class="status-pill">CPU Gemma 4</span>
+          </div>
+      </header>
+
+      <section class="workspace-layout">
+        <aside class="control-panel" aria-label="Robot controls">
+          <form id="command-form" class="command-form">
+            <div class="field-group">
+              <label for="provider-control">Planner route</label>
+              <div class="segmented-control" id="provider-control">
+                <button class="selected" data-provider="cerebras" title="Use Gemma 4 31B through Cerebras" type="button">
+                  <span aria-hidden="true">C</span>
+                  <span>Gemma 4</span>
+                </button>
+                <button data-provider="mock" title="Use local rehearsal planner without API key" type="button">
+                  <span aria-hidden="true">M</span>
+                  <span>Mock</span>
+                </button>
+              </div>
+            </div>
+
+            <div class="field-group">
+              <label for="command">Command</label>
+              <textarea id="command" rows="5" spellcheck="false">Move the red cube next to the blue cup.</textarea>
+            </div>
+
+            <div class="button-row">
+              <button id="plan-button" class="primary-button" type="submit">
+                <span aria-hidden="true">{}</span>
+                <span>Plan</span>
+              </button>
+              <button id="execute-button" class="success-button" disabled type="button">
+                <span aria-hidden="true">&gt;</span>
+                <span>Execute</span>
+              </button>
+              <button id="reset-button" class="icon-button" title="Reset scene" type="button">
+                <span aria-hidden="true">R</span>
+              </button>
+            </div>
+          </form>
+
+          <div id="preset-list" class="preset-list" aria-label="Prompt presets"></div>
+        </aside>
+
+        <section class="simulator-area" aria-label="Tabletop simulator">
+          <div id="tabletop" class="tabletop"></div>
+        </section>
+
+        <aside class="plan-panel" aria-label="Plan output">
+          <section class="panel-section">
+            <div class="section-title">
+              <span aria-hidden="true">OK</span>
+              <h2>Safety</h2>
+            </div>
+            <div id="safety-block">
+              <p class="muted">Safety checks appear here after planning.</p>
+            </div>
+          </section>
+
+          <section class="panel-section">
+            <div class="section-title">
+              <span aria-hidden="true">01</span>
+              <h2>Steps</h2>
+            </div>
+            <ol id="step-list" class="step-list">
+              <li>Submit a command to generate robot steps.</li>
+            </ol>
+          </section>
+
+          <section class="panel-section">
+            <div class="section-title">
+              <span aria-hidden="true">JS</span>
+              <h2>JSON</h2>
+            </div>
+            <pre id="json-output" class="json-output"></pre>
+          </section>
+
+          <section class="panel-section">
+            <div class="section-title">
+              <span aria-hidden="true">IO</span>
+              <h2>Console</h2>
+            </div>
+            <div id="console-log" class="console-log"></div>
+          </section>
+        </aside>
+      </section>
+    </main>
+
+    <script type="module" src="/app.js"></script>
+  </body>
+</html>
